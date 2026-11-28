@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-label="Microwave drum antenna in front, side and isometric views" style="background:#000">
+<style><![CDATA[
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+:root{
+    color-scheme:dark;
+    --bg:#000; --wire:rgba(255,255,255,0.1);
+    --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --text-primary:#e0e0e0; --text-muted:#999; --text-faint:#666; --text-ghost:#767676;
+    --accent-green:#00ff00; --accent-orange:#f97316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text-primary);font-family:var(--font-mono);font-size:14px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+  body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0.04;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat}
+  .wrap{max-width:900px;margin:0 auto}
+  .kicker{font-size:12px;color:var(--text-faint);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:20px;color:var(--text-primary);letter-spacing:.02em;margin:6px 0 8px;font-weight:700}
+  .sub{font-size:13px;color:var(--text-muted);max-width:68ch}
+  .block{border:1px solid var(--wire);margin-top:22px;
+    background-image:linear-gradient(rgba(255,255,255,0.05) 0.5px,transparent 0.5px),linear-gradient(90deg,rgba(255,255,255,0.05) 0.5px,transparent 0.5px);
+    background-size:10px 10px}
+  .block-head{display:flex;gap:10px;padding:13px 15px 0;font-size:12px;letter-spacing:1px;font-weight:700}
+  .block-head .hx{color:var(--text-ghost)}.block-head .ht{color:var(--text-faint)}
+  .block-note{padding:4px 15px 0;font-size:12px;color:var(--text-dim,#888)}
+  .fig{overflow-x:auto;padding:10px 15px 6px;display:flex;justify-content:center}
+  .fig svg{display:block;width:100%;height:auto;font-family:var(--font-mono)}
+  .fig.tall svg{max-width:500px}
+  .fig.wide svg{min-width:620px;max-width:860px}
+  .fig.plan svg{min-width:460px;max-width:680px}
+  svg text{font-family:var(--font-mono)}
+  .leg{stroke:rgba(255,255,255,0.42);stroke-width:1.4;fill:none}
+  .legi{stroke:rgba(255,255,255,0.2);stroke-width:0.7;fill:none}
+  .brace{stroke:rgba(255,255,255,0.16);stroke-width:0.7;fill:none}
+  .strut{stroke:rgba(255,255,255,0.26);stroke-width:0.9;fill:none}
+  .ant{stroke:rgba(255,255,255,0.52);stroke-width:1;fill:none}
+  .thin{stroke:rgba(255,255,255,0.13);stroke-width:0.7;fill:none}
+  .gus{fill:rgba(255,255,255,0.22);stroke:none}
+  .orn{stroke:var(--accent-orange);stroke-width:1;fill:none}
+  .num{fill:var(--accent-green);font-size:10px;font-weight:700}
+  .cap{fill:var(--text-ghost);font-size:9px;letter-spacing:.08em}
+  .dimln{stroke:rgba(255,255,255,0.32);stroke-width:0.7;fill:none}
+  .ext{stroke:rgba(255,255,255,0.18);stroke-width:0.6;stroke-dasharray:2 2;fill:none}
+  .ctr{stroke:rgba(255,255,255,0.2);stroke-width:0.6;stroke-dasharray:10 3 2 3;fill:none}
+  .dt{fill:var(--text-faint);font-size:9.5px;letter-spacing:.03em}
+  .dtb{fill:var(--text-muted);font-size:10px;font-weight:700;letter-spacing:.06em}
+  .lvl{fill:var(--accent-orange);stroke:none}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:6px 16px 18px;font-size:12px;color:var(--text-muted)}
+  .legend .k{color:var(--accent-green);font-weight:700;margin-right:7px;display:inline-block;min-width:16px}
+  .notes{padding:2px 16px 16px;font-size:12px;color:var(--text-ghost);display:grid;gap:3px}
+  .notes b{color:var(--text-muted);font-weight:700}
+  @media(max-width:560px){.legend{grid-template-columns:1fr}}
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--wire);font-size:12px;color:var(--text-ghost)}
+]]></style>
+        <defs>
+          <marker id="dar2" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto-start-reverse"><path d="M0.5,0.5 L5.5,3 L0.5,5.5" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.9"/></marker>
+        </defs>
+
+        <!-- FRONT (2D) -->
+        <text x="120" y="22" class="dtb" text-anchor="middle">FRONT · 2D</text>
+        <line x1="20" y1="150" x2="220" y2="150" class="ctr"/><line x1="120" y1="44" x2="120" y2="256" class="ctr"/>
+        <circle cx="120" cy="150" r="90" class="ant"/>
+        <circle cx="120" cy="150" r="80" class="thin"/>
+        <circle cx="120" cy="150" r="6" class="ant"/>
+        <g class="gus">
+          <circle cx="180.1" cy="89.9" r="1.6"/><circle cx="59.9" cy="89.9" r="1.6"/><circle cx="59.9" cy="210.1" r="1.6"/><circle cx="180.1" cy="210.1" r="1.6"/>
+          <circle cx="205" cy="150" r="1.6"/><circle cx="35" cy="150" r="1.6"/><circle cx="120" cy="65" r="1.6"/><circle cx="120" cy="235" r="1.6"/>
+        </g>
+        <line x1="30" y1="150" x2="30" y2="262" class="ext"/><line x1="210" y1="150" x2="210" y2="262" class="ext"/>
+        <line x1="30" y1="258" x2="210" y2="258" class="dimln" marker-start="url(#dar2)" marker-end="url(#dar2)"/>
+        <text x="120" y="274" class="dtb" text-anchor="middle">Ø 2.4 m</text>
+        <text x="120" y="290" class="dt" text-anchor="middle">radome face · shroud rim · bolt circle</text>
+
+        <!-- SIDE (2D) -->
+        <text x="340" y="22" class="dtb" text-anchor="middle">SIDE · 2D</text>
+        <line x1="250" y1="150" x2="430" y2="150" class="ctr"/>
+        <line x1="259" y1="36" x2="259" y2="272" class="strut"/><line x1="265" y1="36" x2="265" y2="272" class="strut"/>
+        <rect x="255" y="112" width="14" height="10" class="thin"/><rect x="255" y="178" width="14" height="10" class="thin"/>
+        <path d="M269,117 L286,117 L286,183 L269,183" class="strut"/>
+        <line x1="286" y1="150" x2="293" y2="150" class="strut"/>
+        <path d="M304,66 Q282,150 304,234" class="ant"/>
+        <rect x="304" y="60" width="76" height="180" class="ant" fill="rgba(0,0,0,0.6)"/>
+        <line x1="312" y1="60" x2="312" y2="240" class="thin"/>
+        <path d="M380,60 Q400,150 380,240" class="ant"/>
+        <line x1="265" y1="230" x2="304" y2="232" class="thin"/>
+        <line x1="265" y1="70" x2="304" y2="68" class="thin"/>
+        <line x1="304" y1="240" x2="304" y2="262" class="ext"/><line x1="380" y1="240" x2="380" y2="262" class="ext"/>
+        <line x1="304" y1="258" x2="380" y2="258" class="dimln" marker-start="url(#dar2)" marker-end="url(#dar2)"/>
+        <text x="342" y="274" class="dtb" text-anchor="middle">≈ 1.0 m</text>
+        <text x="250" y="292" class="dt">pipe Ø114 mm · AZ/EL fine-adjust ±15°</text>
+        <text x="388" y="56" class="dt">radome</text>
+        <text x="272" y="50" class="dt">reflector</text>
+
+        <!-- ISO (3D) -->
+        <text x="630" y="22" class="dtb" text-anchor="middle">ISO · 3D</text>
+        <line x1="708" y1="36" x2="708" y2="272" class="strut"/><line x1="714" y1="36" x2="714" y2="272" class="strut"/>
+        <rect x="704" y="108" width="14" height="10" class="thin"/><rect x="704" y="166" width="14" height="10" class="thin"/>
+        <line x1="688" y1="113" x2="704" y2="113" class="strut"/><line x1="687" y1="171" x2="704" y2="171" class="strut"/>
+        <path d="M650,60 A40 80 0 0 1 650,220" class="ant"/>
+        <path d="M650,60 A40 80 0 0 0 650,220" class="ext"/>
+        <line x1="585" y1="75" x2="650" y2="60" class="ant"/>
+        <line x1="585" y1="235" x2="650" y2="220" class="ant"/>
+        <line x1="611" y1="94" x2="676" y2="79" class="thin"/>
+        <line x1="622" y1="125" x2="687" y2="110" class="thin"/>
+        <line x1="611" y1="216" x2="676" y2="201" class="thin"/>
+        <ellipse cx="585" cy="155" rx="40" ry="80" class="ant" fill="rgba(0,0,0,0.85)"/>
+        <ellipse cx="585" cy="155" rx="34" ry="70" class="thin"/>
+        <ellipse cx="585" cy="155" rx="4" ry="7" class="ant"/>
+        <!-- axis triad -->
+        <line x1="538" y1="266" x2="562" y2="274" class="ext"/><line x1="538" y1="266" x2="538" y2="242" class="ext"/><line x1="538" y1="266" x2="554" y2="254" class="ext"/>
+        <text x="565" y="278" class="dt">x</text><text x="535" y="238" class="dt">z</text><text x="557" y="251" class="dt">y</text>
+      </svg>

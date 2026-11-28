@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" role="img" aria-label="Authenticated hops from the alerting authority down to the base station, then one unsigned broadcast hop to the phone, and the two checks the phone runs" style="background:#000">
+<style><![CDATA[
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+/* Committed single-theme dark — mirrors saladin.su tokens. Monochrome hairline
+     schematics on a blueprint grid; green/orange reserved for state. */
+  :root{
+    color-scheme:dark;
+    --bg:#000; --wire:rgba(255,255,255,0.1);
+    --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --text-primary:#e0e0e0; --text-secondary:#d0d0d0; --text-muted:#999;
+    --text-dim:#888; --text-faint:#666; --text-ghost:#767676;
+    --accent-green:#00ff00; --accent-orange:#f97316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text-primary);font-family:var(--font-mono);
+    font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-left:max(24px,env(safe-area-inset-left,0px));
+    padding-right:max(24px,env(safe-area-inset-right,0px));
+    padding-block:40px 64px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0.04;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  header{margin-bottom:34px}
+  .kicker{font-size:12px;color:var(--text-faint);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:20px;color:var(--text-primary);letter-spacing:.02em;margin:6px 0 8px;font-weight:700}
+  .sub{font-size:13px;color:var(--text-muted);max-width:64ch}
+  .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tagchip{font-size:11px;color:var(--text-dim);border:1px solid var(--wire);padding:3px 8px;letter-spacing:.04em}
+  .tagchip.ok{color:var(--accent-green)}
+
+  .block{border:1px solid var(--wire);margin-top:22px;
+    background-image:linear-gradient(rgba(255,255,255,0.05) 0.5px,transparent 0.5px),linear-gradient(90deg,rgba(255,255,255,0.05) 0.5px,transparent 0.5px);
+    background-size:10px 10px;transition:border-color .3s ease,box-shadow .3s ease}
+  .block:hover{border-color:rgba(255,255,255,0.2);box-shadow:0 0 30px rgba(255,255,255,0.03)}
+  .block-head{display:flex;align-items:baseline;gap:10px;padding:13px 15px 0;font-size:12px;letter-spacing:1px;font-weight:700}
+  .block-head .hx{color:var(--text-ghost)}
+  .block-head .ht{color:var(--text-faint)}
+  .block-note{padding:4px 15px 0;font-size:12px;color:var(--text-dim)}
+  .fig{overflow-x:auto;padding:12px 15px 16px}
+  .fig svg{display:block;min-width:300px;width:100%;height:auto;font-family:var(--font-mono)}
+  svg text{font-family:var(--font-mono)}
+  .n{fill:var(--text-primary);font-weight:700;font-size:14px}
+  .s{fill:var(--text-muted);font-size:11px}
+  .g{fill:var(--text-ghost);font-size:11px}
+  .lbl{fill:var(--text-faint);font-size:9px;letter-spacing:.14em;font-weight:700}
+  .idx{fill:var(--text-ghost);font-size:13px;font-weight:700}
+  .hex{fill:var(--text-primary);font-weight:700;font-size:15px}
+  .okf{fill:var(--accent-green);font-weight:700}
+  rect.node{fill:none;stroke:var(--wire);stroke-width:1}
+  rect.node.hot{stroke:rgba(255,255,255,0.28)}
+  rect.node.ok{stroke:var(--accent-green);stroke-width:1.2}
+  .wire{stroke:rgba(255,255,255,0.18);stroke-width:1;fill:none}
+  .wire.dash{stroke-dasharray:2 3}
+  .okln{stroke:var(--accent-green);stroke-width:1.2;fill:none}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 15px 15px;font-size:11px;color:var(--text-ghost)}
+  .legend b{color:var(--text-muted);font-weight:700}
+  /* mermaid: force mono + transparent so the blueprint shows through */
+  .mermaid{font-family:var(--font-mono)!important;min-width:560px}
+  .mermaid svg{background:transparent!important}
+  .orn{stroke:var(--accent-orange);stroke-width:1.1;fill:none}
+  rect.node.orn{stroke:var(--accent-orange);fill:none}
+  .ornf{fill:var(--accent-orange);font-weight:700}
+  .cmp-wrap{padding:0 15px 16px;overflow-x:auto}
+  .cmp{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+  .cmp th,.cmp td{border:1px solid var(--wire);padding:7px 10px;text-align:left;vertical-align:top}
+  .cmp th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);font-weight:700}
+  .cmp td.dim{color:var(--text-faint);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;width:1%}
+  .cmp td{color:var(--text-muted)}
+  .cmp td.real{color:var(--text-secondary)}
+  .cmp .ok{color:var(--accent-green)}
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--wire);font-size:12px;color:var(--text-ghost)}
+  footer .ok{color:var(--accent-green)}
+  @media(max-width:620px){h1{font-size:17px}.block-note{font-size:11px}}
+]]></style>
+        <defs>
+          <marker id="ar6" markerWidth="9" markerHeight="9" refX="4.5" refY="4" orient="auto"><path d="M1,1 L5.5,4 L1,7" class="wire"/></marker>
+          <marker id="arok6" markerWidth="9" markerHeight="9" refX="4.5" refY="4" orient="auto"><path d="M1,1 L5.5,4 L1,7" class="okln"/></marker>
+          <marker id="aro6" markerWidth="9" markerHeight="9" refX="4.5" refY="4" orient="auto"><path d="M1,1 L5.5,4 L1,7" class="orn"/></marker>
+        </defs>
+
+        <!-- side brackets -->
+        <path d="M60,30 H53 V222 H60" class="okln"/>
+        <text transform="translate(45,126) rotate(-90)" text-anchor="middle" class="lbl" style="fill:var(--accent-green)">HANDSHAKES</text>
+        <path d="M60,226 H53 V274 H60" class="orn" stroke-dasharray="3 3"/>
+        <text transform="translate(45,250) rotate(-90)" text-anchor="middle" class="lbl" style="fill:var(--accent-orange)">AIR</text>
+
+        <!-- A: authority -->
+        <rect class="node" x="66" y="30" width="270" height="44"/>
+        <text x="80" y="50" class="n" style="font-size:12px">ALERTING AUTHORITY</text>
+        <text x="80" y="66" class="g">designated by law · trained operators</text>
+        <line x1="201" y1="74" x2="201" y2="102" class="okln" marker-end="url(#arok6)"/>
+        <line x1="207" y1="83" x2="364" y2="83" class="wire dash"/>
+        <text x="372" y="86" class="okf" style="font-size:11px">[AUTH]</text>
+        <text x="420" y="86" class="s">MOA · X.509-signed requests · signed CAP</text>
+        <text x="420" y="100" class="g">documented US IPAWS chain · Morocco: not public</text>
+
+        <!-- B: aggregator / CBC -->
+        <rect class="node" x="66" y="104" width="270" height="44"/>
+        <text x="80" y="124" class="n" style="font-size:12px">AGGREGATOR · CBC</text>
+        <text x="80" y="140" class="g">accepts known senders only</text>
+        <line x1="201" y1="148" x2="201" y2="176" class="okln" marker-end="url(#arok6)"/>
+        <line x1="207" y1="157" x2="364" y2="157" class="wire dash"/>
+        <text x="372" y="160" class="okf" style="font-size:11px">[AUTH]</text>
+        <text x="420" y="160" class="s">gateway allowlist · SBc to the core (TS 29.168)</text>
+        <text x="420" y="174" class="g">secured operator transport · core to base station</text>
+
+        <!-- C: core + base station -->
+        <rect class="node hot" x="66" y="178" width="270" height="44"/>
+        <text x="80" y="198" class="n" style="font-size:12px">CORE + BASE STATION</text>
+        <text x="80" y="214" class="g">EPC / 5GC · eNodeB / gNodeB</text>
+
+        <!-- the trust line -->
+        <line x1="66" y1="240" x2="790" y2="240" stroke="rgba(255,255,255,0.3)" stroke-dasharray="6 4"/>
+        <text x="790" y="234" text-anchor="end" class="lbl">LAST HANDSHAKE ABOVE THIS LINE</text>
+
+        <!-- the broadcast hop -->
+        <line x1="201" y1="222" x2="201" y2="274" class="orn" stroke-dasharray="4 3" marker-end="url(#aro6)"/>
+        <line x1="207" y1="255" x2="364" y2="255" class="orn" stroke-dasharray="2 3" style="opacity:.6"/>
+        <text x="372" y="258" class="ornf" style="font-size:11px">[NONE]</text>
+        <text x="420" y="258" class="s">broadcast on SIB12 (LTE) · SIB8 (NR) · CBCH (GSM)</text>
+        <text x="420" y="272" class="g">nothing to verify · must reach phones with no SIM</text>
+
+        <!-- D: phone -->
+        <rect class="node" x="66" y="276" width="270" height="44"/>
+        <text x="80" y="296" class="n" style="font-size:12px">PHONE</text>
+        <text x="80" y="312" class="g">SIM or no SIM · registered or not</text>
+        <line x1="336" y1="297" x2="364" y2="297" class="okln" stroke-dasharray="2 3"/>
+        <text x="372" y="300" class="okf" style="font-size:11px">[AKA]</text>
+        <text x="420" y="300" class="s">attach auth: SIM and network, mutually</text>
+        <text x="420" y="314" class="g">never consulted for a broadcast</text>
+
+        <!-- what the phone checks -->
+        <text x="66" y="346" class="lbl">WHAT THE PHONE CHECKS · BOTH GATES PROVED IN THE LAB</text>
+        <rect class="node" x="66" y="354" width="180" height="40"/>
+        <text x="80" y="371" class="s" style="font-size:11px">DE-DUPE</text>
+        <text x="80" y="386" class="g" style="font-size:10px">serial: GS · code · update</text>
+        <line x1="246" y1="374" x2="264" y2="374" class="wire" marker-end="url(#ar6)"/>
+        <rect class="node" x="266" y="354" width="200" height="40"/>
+        <text x="280" y="371" class="s" style="font-size:11px">CHANNEL ENABLED?</text>
+        <text x="280" y="386" class="g" style="font-size:10px">MCC 604 → default plan</text>
+        <line x1="466" y1="374" x2="484" y2="374" class="okln" marker-end="url(#arok6)"/>
+        <rect class="node ok" x="486" y="354" width="130" height="40"/>
+        <text x="551" y="379" text-anchor="middle" class="okf" style="font-size:12px;letter-spacing:.08em">ALERT</text>
+        <rect class="node orn" x="630" y="354" width="160" height="40" stroke-dasharray="4 3"/>
+        <text x="642" y="371" class="ornf" style="font-size:11px">WHO WROTE IT?</text>
+        <text x="642" y="386" class="g" style="font-size:10px">unchecked · by design</text>
+      </svg>

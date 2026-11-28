@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" role="img" aria-label="Bit-field layout of the SMS-CB page" style="background:#000">
+<style><![CDATA[
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+/* Committed single-theme dark — mirrors saladin.su tokens. Monochrome hairline
+     schematics on a blueprint grid; green/orange reserved for state. */
+  :root{
+    color-scheme:dark;
+    --bg:#000; --wire:rgba(255,255,255,0.1);
+    --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --text-primary:#e0e0e0; --text-secondary:#d0d0d0; --text-muted:#999;
+    --text-dim:#888; --text-faint:#666; --text-ghost:#767676;
+    --accent-green:#00ff00; --accent-orange:#f97316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text-primary);font-family:var(--font-mono);
+    font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-left:max(24px,env(safe-area-inset-left,0px));
+    padding-right:max(24px,env(safe-area-inset-right,0px));
+    padding-block:40px 64px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0.04;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  header{margin-bottom:34px}
+  .kicker{font-size:12px;color:var(--text-faint);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:20px;color:var(--text-primary);letter-spacing:.02em;margin:6px 0 8px;font-weight:700}
+  .sub{font-size:13px;color:var(--text-muted);max-width:64ch}
+  .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tagchip{font-size:11px;color:var(--text-dim);border:1px solid var(--wire);padding:3px 8px;letter-spacing:.04em}
+  .tagchip.ok{color:var(--accent-green)}
+
+  .block{border:1px solid var(--wire);margin-top:22px;
+    background-image:linear-gradient(rgba(255,255,255,0.05) 0.5px,transparent 0.5px),linear-gradient(90deg,rgba(255,255,255,0.05) 0.5px,transparent 0.5px);
+    background-size:10px 10px;transition:border-color .3s ease,box-shadow .3s ease}
+  .block:hover{border-color:rgba(255,255,255,0.2);box-shadow:0 0 30px rgba(255,255,255,0.03)}
+  .block-head{display:flex;align-items:baseline;gap:10px;padding:13px 15px 0;font-size:12px;letter-spacing:1px;font-weight:700}
+  .block-head .hx{color:var(--text-ghost)}
+  .block-head .ht{color:var(--text-faint)}
+  .block-note{padding:4px 15px 0;font-size:12px;color:var(--text-dim)}
+  .fig{overflow-x:auto;padding:12px 15px 16px}
+  .fig svg{display:block;min-width:300px;width:100%;height:auto;font-family:var(--font-mono)}
+  svg text{font-family:var(--font-mono)}
+  .n{fill:var(--text-primary);font-weight:700;font-size:14px}
+  .s{fill:var(--text-muted);font-size:11px}
+  .g{fill:var(--text-ghost);font-size:11px}
+  .lbl{fill:var(--text-faint);font-size:9px;letter-spacing:.14em;font-weight:700}
+  .idx{fill:var(--text-ghost);font-size:13px;font-weight:700}
+  .hex{fill:var(--text-primary);font-weight:700;font-size:15px}
+  .okf{fill:var(--accent-green);font-weight:700}
+  rect.node{fill:none;stroke:var(--wire);stroke-width:1}
+  rect.node.hot{stroke:rgba(255,255,255,0.28)}
+  rect.node.ok{stroke:var(--accent-green);stroke-width:1.2}
+  .wire{stroke:rgba(255,255,255,0.18);stroke-width:1;fill:none}
+  .wire.dash{stroke-dasharray:2 3}
+  .okln{stroke:var(--accent-green);stroke-width:1.2;fill:none}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 15px 15px;font-size:11px;color:var(--text-ghost)}
+  .legend b{color:var(--text-muted);font-weight:700}
+  /* mermaid: force mono + transparent so the blueprint shows through */
+  .mermaid{font-family:var(--font-mono)!important;min-width:560px}
+  .mermaid svg{background:transparent!important}
+  .orn{stroke:var(--accent-orange);stroke-width:1.1;fill:none}
+  rect.node.orn{stroke:var(--accent-orange);fill:none}
+  .ornf{fill:var(--accent-orange);font-weight:700}
+  .cmp-wrap{padding:0 15px 16px;overflow-x:auto}
+  .cmp{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+  .cmp th,.cmp td{border:1px solid var(--wire);padding:7px 10px;text-align:left;vertical-align:top}
+  .cmp th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);font-weight:700}
+  .cmp td.dim{color:var(--text-faint);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;width:1%}
+  .cmp td{color:var(--text-muted)}
+  .cmp td.real{color:var(--text-secondary)}
+  .cmp .ok{color:var(--accent-green)}
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--wire);font-size:12px;color:var(--text-ghost)}
+  footer .ok{color:var(--accent-green)}
+  @media(max-width:620px){h1{font-size:17px}.block-note{font-size:11px}}
+]]></style>
+        <!-- bit ruler -->
+        <g class="g" font-size="8" text-anchor="middle">
+          <text x="71.25"  y="16" class="s" font-size="9">0</text>
+          <text x="296.25" y="16" class="s" font-size="9">1</text>
+          <text x="521.25" y="16" class="s" font-size="9">2</text>
+          <text x="746.25" y="16" class="s" font-size="9">3</text>
+          <!-- units 0..31 -->
+          <text x="71.25" y="29">0</text><text x="93.75" y="29">1</text><text x="116.25" y="29">2</text><text x="138.75" y="29">3</text><text x="161.25" y="29">4</text><text x="183.75" y="29">5</text><text x="206.25" y="29">6</text><text x="228.75" y="29">7</text>
+          <text x="251.25" y="29">8</text><text x="273.75" y="29">9</text><text x="296.25" y="29">0</text><text x="318.75" y="29">1</text><text x="341.25" y="29">2</text><text x="363.75" y="29">3</text><text x="386.25" y="29">4</text><text x="408.75" y="29">5</text>
+          <text x="431.25" y="29">6</text><text x="453.75" y="29">7</text><text x="476.25" y="29">8</text><text x="498.75" y="29">9</text><text x="521.25" y="29">0</text><text x="543.75" y="29">1</text><text x="566.25" y="29">2</text><text x="588.75" y="29">3</text>
+          <text x="611.25" y="29">4</text><text x="633.75" y="29">5</text><text x="656.25" y="29">6</text><text x="678.75" y="29">7</text><text x="701.25" y="29">8</text><text x="723.75" y="29">9</text><text x="746.25" y="29">0</text><text x="768.75" y="29">1</text>
+        </g>
+        <!-- octet labels -->
+        <g class="lbl" text-anchor="start">
+          <text x="6" y="68">OCT 0–3</text>
+          <text x="6" y="116">OCT 4–7</text>
+          <text x="6" y="164">OCT 8–87</text>
+        </g>
+
+        <!-- ROW 0 : serial (16b) + message id (16b) -->
+        <rect class="node" x="60"  y="44" width="45"  height="46"/>
+        <text x="82"  y="66" text-anchor="middle" class="s">GS</text>
+        <text x="82"  y="80" text-anchor="middle" class="g" font-size="8">2b</text>
+        <rect class="node" x="105" y="44" width="225" height="46"/>
+        <text x="217" y="66" text-anchor="middle" class="n" font-size="13">Message Code</text>
+        <text x="217" y="81" text-anchor="middle" class="g" font-size="9">10 bits</text>
+        <rect class="node ok" x="330" y="44" width="90" height="46" fill="rgba(0,255,0,0.06)"/>
+        <text x="375" y="66" text-anchor="middle" class="okf" font-size="12">Update</text>
+        <text x="375" y="81" text-anchor="middle" class="okf" font-size="9">4 bits</text>
+        <rect class="node" x="420" y="44" width="360" height="46"/>
+        <text x="600" y="66" text-anchor="middle" class="n" font-size="13">Message Identifier</text>
+        <text x="600" y="81" text-anchor="middle" class="g" font-size="9">16 bits · = CHANNEL</text>
+
+        <!-- ROW 1 : DCS(8) page(4) total(4) + content begins(16) -->
+        <rect class="node" x="60"  y="92" width="180" height="46"/>
+        <text x="150" y="114" text-anchor="middle" class="s" font-size="12">Data Coding Scheme</text>
+        <text x="150" y="129" text-anchor="middle" class="g" font-size="9">8 bits</text>
+        <rect class="node" x="240" y="92" width="90" height="46"/>
+        <text x="285" y="112" text-anchor="middle" class="s" font-size="10">Page</text>
+        <text x="285" y="127" text-anchor="middle" class="g" font-size="9">4b</text>
+        <rect class="node" x="330" y="92" width="90" height="46"/>
+        <text x="375" y="112" text-anchor="middle" class="s" font-size="10">Total</text>
+        <text x="375" y="127" text-anchor="middle" class="g" font-size="9">4b</text>
+        <rect class="node" x="420" y="92" width="360" height="46"/>
+        <text x="600" y="114" text-anchor="middle" class="s" font-size="12">CB Data  (content begins)</text>
+        <text x="600" y="129" text-anchor="middle" class="g" font-size="9">16 bits</text>
+
+        <!-- ROW 2 : content continues -->
+        <rect class="node hot" x="60" y="140" width="720" height="46"/>
+        <text x="420" y="162" text-anchor="middle" class="n" font-size="13">CB Data — content (continues)</text>
+        <text x="420" y="178" text-anchor="middle" class="g" font-size="9">82 octets total · DCS 0x48 → UCS-2 (UTF-16BE) · "TEST تجريبي …" · CR-padded</text>
+
+        <!-- octet boundary ticks on top ruler -->
+        <g stroke="rgba(255,255,255,0.22)">
+          <line x1="60" y1="33" x2="60" y2="44"/><line x1="240" y1="36" x2="240" y2="44"/>
+          <line x1="420" y1="33" x2="420" y2="44"/><line x1="600" y1="36" x2="600" y2="44"/><line x1="780" y1="33" x2="780" y2="44"/>
+        </g>
+
+        <!-- live mapping -->
+        <text x="60" y="214" class="g" font-size="11">live PDU →</text>
+        <text x="130" y="214" class="hex" font-size="13" font-family="var(--font-mono)">40 00</text>
+        <text x="130" y="230" class="g" style="font-size:9px">serial · upd=0</text>
+        <text x="230" y="214" class="hex" font-size="13">11 18</text>
+        <text x="230" y="230" class="okf" style="font-size:9px">msg id 0x1118</text>
+        <text x="330" y="214" class="hex" font-size="13">48</text>
+        <text x="330" y="230" class="g" style="font-size:9px">DCS UCS-2</text>
+        <text x="400" y="214" class="hex" font-size="13">11</text>
+        <text x="400" y="230" class="g" style="font-size:9px">page 1 / 1</text>
+        <text x="470" y="214" class="hex" font-size="13">00 54 00 45 …</text>
+        <text x="470" y="230" class="g" style="font-size:9px">UCS-2 "TE…"</text>
+
+        <line x1="60" y1="250" x2="780" y2="250" stroke="var(--wire)"/>
+        <text x="60" y="270" class="lbl">SERIAL = GS(2) · MESSAGE CODE(10) · UPDATE(4)</text>
+        <text x="60" y="288" class="g" font-size="10">Android de-dupes on the serial — a repeat with the same Update is silently dropped.</text>
+        <text x="60" y="306" class="g" font-size="10">msg id: 1112 presidential · 1113 extreme · 1118 severe (CMAS channels 4370–4399)</text>
+      </svg>

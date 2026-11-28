@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Out-of-tree port of the CTS mockmodem service (android.telephony.mockmodem)
+     into a standalone /data APK. APK package id: su.saladin.loopbacktower.
+     Bind target for: cmd phone radio set-modem-service -s \
+       su.saladin.loopbacktower/android.telephony.mockmodem.MockModemService -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     package="su.saladin.loopbacktower">
+
+    <!-- only for the emulated-RF loopback socket (127.0.0.1:6041) -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application android:debuggable="true" android:label="Loopback Tower modem">
+        <service android:name="android.telephony.mockmodem.MockModemService"
+             android:directBootAware="true"
+             android:exported="true">
+            <intent-filter>
+                <action android:name="android.telephony.mockmodem.iradioconfig"/>
+                <action android:name="android.telephony.mockmodem.iradiomodem"/>
+                <action android:name="android.telephony.mockmodem.iradiosim"/>
+                <action android:name="android.telephony.mockmodem.iradionetwork"/>
+                <action android:name="android.telephony.mockmodem.iradiodata"/>
+                <action android:name="android.telephony.mockmodem.iradiomessaging"/>
+                <action android:name="android.telephony.mockmodem.iradiovoice"/>
+                <action android:name="android.telephony.mockmodem.iradioims"/>
+            </intent-filter>
+        </service>
+        <receiver android:name="su.saladin.loopbacktower.CbTriggerReceiver"
+             android:exported="true">
+            <intent-filter>
+                <action android:name="su.saladin.loopbacktower.BRINGUP"/>
+                <action android:name="su.saladin.loopbacktower.CB"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

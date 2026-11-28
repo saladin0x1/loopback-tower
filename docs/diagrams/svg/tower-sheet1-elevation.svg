@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 760" role="img" aria-label="Dimensioned schematic elevation of a Moroccan steel lattice cell tower" style="background:#000">
+<style><![CDATA[
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+:root{
+    color-scheme:dark;
+    --bg:#000; --wire:rgba(255,255,255,0.1);
+    --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --text-primary:#e0e0e0; --text-muted:#999; --text-faint:#666; --text-ghost:#767676;
+    --accent-green:#00ff00; --accent-orange:#f97316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text-primary);font-family:var(--font-mono);font-size:14px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+  body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0.04;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat}
+  .wrap{max-width:900px;margin:0 auto}
+  .kicker{font-size:12px;color:var(--text-faint);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:20px;color:var(--text-primary);letter-spacing:.02em;margin:6px 0 8px;font-weight:700}
+  .sub{font-size:13px;color:var(--text-muted);max-width:68ch}
+  .block{border:1px solid var(--wire);margin-top:22px;
+    background-image:linear-gradient(rgba(255,255,255,0.05) 0.5px,transparent 0.5px),linear-gradient(90deg,rgba(255,255,255,0.05) 0.5px,transparent 0.5px);
+    background-size:10px 10px}
+  .block-head{display:flex;gap:10px;padding:13px 15px 0;font-size:12px;letter-spacing:1px;font-weight:700}
+  .block-head .hx{color:var(--text-ghost)}.block-head .ht{color:var(--text-faint)}
+  .block-note{padding:4px 15px 0;font-size:12px;color:var(--text-dim,#888)}
+  .fig{overflow-x:auto;padding:10px 15px 6px;display:flex;justify-content:center}
+  .fig svg{display:block;width:100%;height:auto;font-family:var(--font-mono)}
+  .fig.tall svg{max-width:500px}
+  .fig.wide svg{min-width:620px;max-width:860px}
+  .fig.plan svg{min-width:460px;max-width:680px}
+  svg text{font-family:var(--font-mono)}
+  .leg{stroke:rgba(255,255,255,0.42);stroke-width:1.4;fill:none}
+  .legi{stroke:rgba(255,255,255,0.2);stroke-width:0.7;fill:none}
+  .brace{stroke:rgba(255,255,255,0.16);stroke-width:0.7;fill:none}
+  .strut{stroke:rgba(255,255,255,0.26);stroke-width:0.9;fill:none}
+  .ant{stroke:rgba(255,255,255,0.52);stroke-width:1;fill:none}
+  .thin{stroke:rgba(255,255,255,0.13);stroke-width:0.7;fill:none}
+  .gus{fill:rgba(255,255,255,0.22);stroke:none}
+  .orn{stroke:var(--accent-orange);stroke-width:1;fill:none}
+  .num{fill:var(--accent-green);font-size:10px;font-weight:700}
+  .cap{fill:var(--text-ghost);font-size:9px;letter-spacing:.08em}
+  .dimln{stroke:rgba(255,255,255,0.32);stroke-width:0.7;fill:none}
+  .ext{stroke:rgba(255,255,255,0.18);stroke-width:0.6;stroke-dasharray:2 2;fill:none}
+  .ctr{stroke:rgba(255,255,255,0.2);stroke-width:0.6;stroke-dasharray:10 3 2 3;fill:none}
+  .dt{fill:var(--text-faint);font-size:9.5px;letter-spacing:.03em}
+  .dtb{fill:var(--text-muted);font-size:10px;font-weight:700;letter-spacing:.06em}
+  .lvl{fill:var(--accent-orange);stroke:none}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:6px 16px 18px;font-size:12px;color:var(--text-muted)}
+  .legend .k{color:var(--accent-green);font-weight:700;margin-right:7px;display:inline-block;min-width:16px}
+  .notes{padding:2px 16px 16px;font-size:12px;color:var(--text-ghost);display:grid;gap:3px}
+  .notes b{color:var(--text-muted);font-weight:700}
+  @media(max-width:560px){.legend{grid-template-columns:1fr}}
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--wire);font-size:12px;color:var(--text-ghost)}
+]]></style>
+        <defs>
+          <marker id="dar" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto-start-reverse"><path d="M0.5,0.5 L5.5,3 L0.5,5.5" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.9"/></marker>
+        </defs>
+
+        <!-- RF wavefronts -->
+        <g class="orn" opacity="0.5" fill="none">
+          <path d="M244,66 Q300,36 356,66"/><path d="M230,78 Q300,42 370,78" opacity="0.7"/><path d="M216,90 Q300,48 384,90" opacity="0.5"/>
+        </g>
+
+        <!-- apex -->
+        <line x1="300" y1="70" x2="300" y2="56" class="ant"/>
+        <circle cx="300" cy="70" r="10" fill="var(--accent-orange)" opacity="0.14" stroke="none"/>
+        <circle cx="300" cy="70" r="3.6" fill="var(--accent-orange)" stroke="none"/>
+        <text x="312" y="62" class="num">1</text>
+
+        <!-- central mast -->
+        <line x1="300" y1="200" x2="300" y2="74" class="leg"/>
+
+        <!-- headframe + handrail -->
+        <line x1="246" y1="200" x2="354" y2="200" class="strut"/>
+        <line x1="248" y1="196" x2="352" y2="196" class="thin"/>
+        <line x1="246" y1="200" x2="246" y2="192" class="thin"/><line x1="354" y1="200" x2="354" y2="192" class="thin"/><line x1="246" y1="192" x2="354" y2="192" class="thin"/>
+        <line x1="257" y1="200" x2="248" y2="196" class="thin"/><line x1="343" y1="200" x2="352" y2="196" class="thin"/>
+        <line x1="252" y1="200" x2="252" y2="140" class="strut"/><line x1="348" y1="200" x2="348" y2="140" class="strut"/>
+        <text x="320" y="212" class="num">5</text>
+
+        <!-- sector panels -->
+        <rect x="240" y="90" width="9" height="56" rx="4.5" class="ant"/><line x1="244.5" y1="94" x2="244.5" y2="142" class="thin"/>
+        <rect x="254" y="90" width="9" height="56" rx="4.5" class="ant"/><line x1="258.5" y1="94" x2="258.5" y2="142" class="thin"/>
+        <line x1="252" y1="118" x2="245" y2="118" class="thin"/><line x1="252" y1="118" x2="258" y2="118" class="thin"/>
+        <rect x="337" y="90" width="9" height="56" rx="4.5" class="ant"/><line x1="341.5" y1="94" x2="341.5" y2="142" class="thin"/>
+        <rect x="351" y="90" width="9" height="56" rx="4.5" class="ant"/><line x1="355.5" y1="94" x2="355.5" y2="142" class="thin"/>
+        <line x1="348" y1="118" x2="341" y2="118" class="thin"/><line x1="348" y1="118" x2="355" y2="118" class="thin"/>
+        <rect x="289" y="80" width="9" height="52" rx="4.5" class="ant"/><line x1="293.5" y1="84" x2="293.5" y2="128" class="thin"/>
+        <rect x="302" y="80" width="9" height="52" rx="4.5" class="ant"/><line x1="306.5" y1="84" x2="306.5" y2="128" class="thin"/>
+        <text x="224" y="86" class="num">2</text>
+
+        <!-- RRUs + jumpers -->
+        <rect x="229" y="120" width="8" height="12" class="ant"/><line x1="237" y1="126" x2="240" y2="126" class="thin"/>
+        <rect x="363" y="120" width="8" height="12" class="ant"/><line x1="363" y1="126" x2="360" y2="126" class="thin"/>
+        <rect x="314" y="108" width="7" height="10" class="ant"/><line x1="314" y1="113" x2="311" y2="113" class="thin"/>
+        <path d="M233,132 Q236,141 244,146" class="thin"/><path d="M367,132 Q364,141 355,146" class="thin"/><path d="M317,118 Q314,127 306,132" class="thin"/>
+        <text x="322" y="106" class="num">3</text>
+
+        <!-- whips -->
+        <line x1="270" y1="150" x2="270" y2="102" class="thin"/><circle cx="270" cy="100" r="1.6" class="ant"/>
+        <line x1="330" y1="150" x2="330" y2="110" class="thin"/><circle cx="330" cy="108" r="1.6" class="ant"/>
+        <text x="274" y="100" class="num">4</text>
+
+        <!-- legs -->
+        <line x1="190" y1="680" x2="257" y2="200" class="leg"/><line x1="410" y1="680" x2="343" y2="200" class="leg"/>
+        <line x1="196" y1="680" x2="261" y2="202" class="legi"/><line x1="404" y1="680" x2="339" y2="202" class="legi"/>
+        <line x1="300" y1="680" x2="300" y2="200" class="brace"/>
+        <g class="strut">
+          <line x1="190" y1="680" x2="410" y2="680"/><line x1="198" y1="620" x2="402" y2="620"/><line x1="207" y1="560" x2="393" y2="560"/>
+          <line x1="215" y1="500" x2="385" y2="500"/><line x1="224" y1="440" x2="376" y2="440"/><line x1="232" y1="380" x2="368" y2="380"/>
+          <line x1="240" y1="320" x2="360" y2="320"/><line x1="249" y1="260" x2="351" y2="260"/><line x1="257" y1="200" x2="343" y2="200"/>
+        </g>
+        <g class="brace">
+          <line x1="190" y1="680" x2="402" y2="620"/><line x1="410" y1="680" x2="198" y2="620"/>
+          <line x1="198" y1="620" x2="393" y2="560"/><line x1="402" y1="620" x2="207" y2="560"/>
+          <line x1="207" y1="560" x2="385" y2="500"/><line x1="393" y1="560" x2="215" y2="500"/>
+          <line x1="215" y1="500" x2="376" y2="440"/><line x1="385" y1="500" x2="224" y2="440"/>
+          <line x1="224" y1="440" x2="368" y2="380"/><line x1="376" y1="440" x2="232" y2="380"/>
+          <line x1="232" y1="380" x2="360" y2="320"/><line x1="368" y1="380" x2="240" y2="320"/>
+          <line x1="240" y1="320" x2="351" y2="260"/><line x1="360" y1="320" x2="249" y2="260"/>
+          <line x1="249" y1="260" x2="343" y2="200"/><line x1="351" y1="260" x2="257" y2="200"/>
+        </g>
+        <g class="thin">
+          <line x1="219" y1="440" x2="229" y2="440"/><line x1="219" y1="443" x2="229" y2="443"/>
+          <line x1="371" y1="440" x2="381" y2="440"/><line x1="371" y1="443" x2="381" y2="443"/>
+          <line x1="202" y1="560" x2="212" y2="560"/><line x1="202" y1="563" x2="212" y2="563"/>
+          <line x1="388" y1="560" x2="398" y2="560"/><line x1="388" y1="563" x2="398" y2="563"/>
+        </g>
+        <g class="gus">
+          <rect x="187" y="677" width="6" height="6"/><rect x="407" y="677" width="6" height="6"/>
+          <rect x="195" y="617" width="6" height="6"/><rect x="399" y="617" width="6" height="6"/>
+          <rect x="204" y="557" width="6" height="6"/><rect x="390" y="557" width="6" height="6"/>
+          <rect x="212" y="497" width="6" height="6"/><rect x="382" y="497" width="6" height="6"/>
+          <rect x="221" y="437" width="6" height="6"/><rect x="373" y="437" width="6" height="6"/>
+          <rect x="229" y="377" width="6" height="6"/><rect x="365" y="377" width="6" height="6"/>
+          <rect x="237" y="317" width="6" height="6"/><rect x="357" y="317" width="6" height="6"/>
+          <rect x="246" y="257" width="6" height="6"/><rect x="348" y="257" width="6" height="6"/>
+        </g>
+        <text x="206" y="500" class="num">7</text>
+
+        <!-- ============ DISH 6A : Ø2.4 m HP shrouded drum, 3/4 view, pointing outward ============ -->
+        <line x1="357" y1="288" x2="396" y2="288" class="strut"/><line x1="357" y1="312" x2="396" y2="312" class="strut"/>
+        <line x1="396" y1="262" x2="396" y2="338" class="strut"/>
+        <rect x="393" y="284" width="6" height="8" class="gus"/><rect x="393" y="308" width="6" height="8" class="gus"/>
+        <line x1="396" y1="300" x2="406" y2="300" class="thin"/><line x1="396" y1="334" x2="412" y2="332" class="thin"/>
+        <path d="M418,266 A13 34 0 0 0 418,334" class="ant"/>
+        <path d="M418,266 A13 34 0 0 1 418,334" class="ext"/>
+        <line x1="418" y1="266" x2="446" y2="266" class="ant"/><line x1="418" y1="334" x2="446" y2="334" class="ant"/>
+        <line x1="421" y1="271" x2="439" y2="271" class="thin"/><line x1="421" y1="329" x2="439" y2="329" class="thin"/>
+        <line x1="420" y1="277" x2="436" y2="277" class="thin"/><line x1="420" y1="323" x2="436" y2="323" class="thin"/>
+        <ellipse cx="446" cy="300" rx="13" ry="34" class="ant" fill="rgba(0,0,0,0.85)"/>
+        <ellipse cx="446" cy="300" rx="9" ry="25" class="thin"/>
+        <ellipse cx="446" cy="300" rx="2.5" ry="5" class="ant"/>
+        <text x="438" y="256" class="num">6A</text>
+
+        <!-- ============ DISH 6B : Ø1.8 m open parabolic, 3/4 view, concave face toward viewer ============ -->
+        <line x1="231" y1="382" x2="198" y2="382" class="strut"/><line x1="229" y1="402" x2="198" y2="402" class="strut"/>
+        <line x1="198" y1="368" x2="198" y2="416" class="strut"/>
+        <rect x="195" y="378" width="6" height="8" class="gus"/><rect x="195" y="398" width="6" height="8" class="gus"/>
+        <line x1="198" y1="392" x2="178" y2="392" class="thin"/>
+        <path d="M160,366 Q196,392 160,418" class="ant"/>
+        <ellipse cx="160" cy="392" rx="13" ry="26" class="ant" fill="rgba(0,0,0,0.8)"/>
+        <ellipse cx="163" cy="392" rx="9" ry="18" class="thin"/>
+        <ellipse cx="166" cy="392" rx="4.5" ry="9" class="thin"/>
+        <line x1="166" y1="392" x2="141" y2="389" class="ant"/>
+        <rect x="134" y="385" width="7" height="8" class="ant"/>
+        <line x1="153" y1="370" x2="141" y2="388" class="thin"/><line x1="153" y1="414" x2="141" y2="390" class="thin"/>
+        <text x="174" y="360" class="num">6B</text>
+
+        <!-- ============ DISH 6C : Ø1.2 m drum, true side view ============ -->
+        <line x1="381" y1="474" x2="392" y2="474" class="strut"/>
+        <line x1="392" y1="458" x2="392" y2="490" class="strut"/>
+        <line x1="392" y1="474" x2="396" y2="474" class="thin"/>
+        <rect x="396" y="457" width="16" height="34" class="ant" fill="rgba(0,0,0,0.6)"/>
+        <line x1="399" y1="457" x2="399" y2="491" class="thin"/>
+        <path d="M412,457 Q421,474 412,491" class="ant"/>
+        <text x="424" y="462" class="num">6C</text>
+
+        <!-- feeder bundle -->
+        <g class="thin">
+          <path d="M300,204 C 312,340 330,500 338,662"/><path d="M304,204 C 316,340 334,500 342,662"/>
+          <path d="M296,204 C 308,340 326,500 334,662"/><path d="M308,206 C 320,340 338,500 346,662"/>
+        </g>
+        <text x="342" y="350" class="num">8</text>
+
+        <!-- ladder + cage + anti-climb gate -->
+        <g class="thin">
+          <line x1="212" y1="672" x2="260" y2="212"/><line x1="218" y1="672" x2="266" y2="212"/>
+          <line x1="213" y1="640" x2="219" y2="640"/><line x1="217" y1="588" x2="223" y2="588"/><line x1="221" y1="536" x2="227" y2="536"/>
+          <line x1="226" y1="484" x2="232" y2="484"/><line x1="230" y1="432" x2="236" y2="432"/><line x1="234" y1="380" x2="240" y2="380"/>
+          <line x1="239" y1="328" x2="245" y2="328"/><line x1="243" y1="276" x2="249" y2="276"/>
+        </g>
+        <g class="ext">
+          <path d="M209,620 A9 9 0 0 0 209,580"/><path d="M217,500 A9 9 0 0 0 217,460"/>
+          <path d="M225,380 A9 9 0 0 0 225,340"/><path d="M233,300 A8 8 0 0 0 233,264"/>
+        </g>
+        <rect x="207" y="646" width="17" height="24" class="strut"/><circle cx="221" cy="660" r="1.4" class="lvl"/>
+        <text x="232" y="560" class="num">9</text>
+
+        <!-- warning plate -->
+        <rect x="246" y="604" width="16" height="12" class="strut"/>
+        <path d="M254,606 L258,613 L250,613 Z" class="orn"/><line x1="254" y1="608.5" x2="254" y2="611" class="orn"/>
+        <text x="266" y="614" class="num">13</text>
+
+        <!-- ground + footings -->
+        <line x1="120" y1="690" x2="486" y2="690" class="strut"/>
+        <g class="thin">
+          <line x1="140" y1="690" x2="133" y2="699"/><line x1="162" y1="690" x2="155" y2="699"/><line x1="184" y1="690" x2="177" y2="699"/>
+          <line x1="330" y1="690" x2="323" y2="699"/><line x1="352" y1="690" x2="345" y2="699"/><line x1="430" y1="690" x2="423" y2="699"/><line x1="474" y1="690" x2="467" y2="699"/>
+        </g>
+        <path d="M178,680 L202,680 L208,692 L172,692 Z" class="strut"/>
+        <path d="M398,680 L422,680 L428,692 L392,692 Z" class="strut"/>
+        <path d="M289,680 L311,680 L315,690 L285,690 Z" class="strut"/>
+        <text x="214" y="690" class="num">10</text>
+
+        <!-- earthing -->
+        <g class="thin">
+          <line x1="172" y1="692" x2="160" y2="704"/><line x1="160" y1="704" x2="160" y2="712"/>
+          <line x1="154" y1="712" x2="166" y2="712"/><line x1="156" y1="715" x2="164" y2="715"/><line x1="158" y1="718" x2="162" y2="718"/>
+          <line x1="428" y1="692" x2="440" y2="704"/><line x1="440" y1="704" x2="440" y2="712"/>
+          <line x1="434" y1="712" x2="446" y2="712"/><line x1="436" y1="715" x2="444" y2="715"/><line x1="438" y1="718" x2="442" y2="718"/>
+          <line x1="160" y1="708" x2="440" y2="708" stroke-dasharray="3 3"/>
+        </g>
+        <text x="146" y="704" class="num">12</text>
+
+        <!-- shelter -->
+        <rect x="430" y="654" width="46" height="36" class="strut"/>
+        <line x1="430" y1="662" x2="476" y2="662" class="thin"/><line x1="447" y1="662" x2="447" y2="690" class="thin"/>
+        <line x1="436" y1="670" x2="442" y2="670" class="thin"/><line x1="436" y1="676" x2="442" y2="676" class="thin"/>
+        <line x1="447" y1="654" x2="346" y2="640" class="thin"/>
+        <text x="456" y="648" class="num">11</text>
+
+        <!-- scale figure -->
+        <g class="strut">
+          <circle cx="132" cy="662" r="3.4"/><line x1="132" y1="665" x2="132" y2="678"/>
+          <line x1="132" y1="669" x2="126" y2="674"/><line x1="132" y1="669" x2="138" y2="674"/>
+          <line x1="132" y1="678" x2="127" y2="688"/><line x1="132" y1="678" x2="137" y2="688"/>
+        </g>
+        <text x="118" y="700" class="cap" text-anchor="middle">≈1.8 m</text>
+
+        <!-- ================= DIMENSIONS ================= -->
+        <line x1="100" y1="56" x2="296" y2="56" class="ext"/>
+        <line x1="100" y1="690" x2="190" y2="690" class="ext"/>
+        <line x1="100" y1="56" x2="100" y2="690" class="dimln" marker-start="url(#dar)" marker-end="url(#dar)"/>
+        <text x="90" y="372" class="dtb" transform="rotate(-90 90 372)" text-anchor="middle">H ≈ 43.5 m</text>
+
+        <g>
+          <line x1="306" y1="56"  x2="520" y2="56"  class="ext"/><path d="M526,52 L520,56 L526,60 Z" class="lvl"/><text x="530" y="59" class="dt">+43.5  tip / light</text>
+          <line x1="374" y1="118" x2="520" y2="118" class="ext"/><path d="M526,114 L520,118 L526,122 Z" class="lvl"/><text x="530" y="121" class="dt">+39.5  RAD centre</text>
+          <line x1="354" y1="200" x2="520" y2="200" class="ext"/><path d="M526,196 L520,200 L526,204 Z" class="lvl"/><text x="530" y="203" class="dt">+33.5  headframe</text>
+          <line x1="500" y1="300" x2="520" y2="300" class="ext"/><path d="M526,296 L520,300 L526,304 Z" class="lvl"/><text x="530" y="303" class="dt">+27.0  dish 6A</text>
+          <line x1="370" y1="392" x2="520" y2="392" class="ext"/><path d="M526,388 L520,392 L526,396 Z" class="lvl"/><text x="530" y="395" class="dt">+20.5  dish 6B</text>
+          <line x1="424" y1="474" x2="520" y2="474" class="ext"/><path d="M526,470 L520,474 L526,478 Z" class="lvl"/><text x="530" y="477" class="dt">+14.8  dish 6C</text>
+          <line x1="486" y1="690" x2="520" y2="690" class="ext"/><path d="M526,686 L520,690 L526,694 Z" class="lvl"/><text x="530" y="693" class="dt">+0.00  ground</text>
+        </g>
+
+        <line x1="190" y1="692" x2="190" y2="724" class="ext"/><line x1="410" y1="692" x2="410" y2="724" class="ext"/>
+        <line x1="190" y1="720" x2="410" y2="720" class="dimln" marker-start="url(#dar)" marker-end="url(#dar)"/>
+        <text x="300" y="736" class="dtb" text-anchor="middle">base face ≈ 5.0 m</text>
+
+        <line x1="252" y1="140" x2="252" y2="170" class="ext"/><line x1="348" y1="140" x2="348" y2="170" class="ext"/>
+        <line x1="252" y1="166" x2="348" y2="166" class="dimln" marker-start="url(#dar)" marker-end="url(#dar)"/>
+        <text x="300" y="180" class="dt" text-anchor="middle">top ≈ 1.5 m</text>
+
+        <line x1="240" y1="90" x2="212" y2="90" class="ext"/><line x1="240" y1="146" x2="212" y2="146" class="ext"/>
+        <line x1="216" y1="90" x2="216" y2="146" class="dimln" marker-start="url(#dar)" marker-end="url(#dar)"/>
+        <text x="210" y="118" class="dt" transform="rotate(-90 210 118)" text-anchor="middle">≈ 2.0 m</text>
+
+        <!-- dish 6A true diameter (vertical, unforeshortened axis) -->
+        <line x1="450" y1="266" x2="484" y2="266" class="ext"/><line x1="450" y1="334" x2="484" y2="334" class="ext"/>
+        <line x1="480" y1="266" x2="480" y2="334" class="dimln" marker-start="url(#dar)" marker-end="url(#dar)"/>
+        <text x="492" y="300" class="dt" transform="rotate(-90 492 300)" text-anchor="middle">Ø ≈ 2.4 m</text>
+
+        <!-- dish 6B true diameter -->
+        <line x1="150" y1="366" x2="118" y2="366" class="ext"/><line x1="150" y1="418" x2="118" y2="418" class="ext"/>
+        <line x1="122" y1="366" x2="122" y2="418" class="dimln" marker-start="url(#dar)" marker-end="url(#dar)"/>
+        <text x="114" y="392" class="dt" transform="rotate(-90 114 392)" text-anchor="middle">Ø ≈ 1.8 m</text>
+
+        <text x="482" y="672" class="dt">3.0 × 2.5 m</text>
+        <text x="120" y="754" class="cap">SCHEMATIC · NOT TO SCALE · NOMINAL DIMENSIONS</text>
+      </svg>

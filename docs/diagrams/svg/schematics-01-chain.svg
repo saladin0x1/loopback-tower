@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 548" role="img" aria-label="Signal chain from Mac tower to the alert" style="background:#000">
+<style><![CDATA[
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+/* Committed single-theme dark — mirrors saladin.su tokens. Monochrome hairline
+     schematics on a blueprint grid; green/orange reserved for state. */
+  :root{
+    color-scheme:dark;
+    --bg:#000; --wire:rgba(255,255,255,0.1);
+    --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --text-primary:#e0e0e0; --text-secondary:#d0d0d0; --text-muted:#999;
+    --text-dim:#888; --text-faint:#666; --text-ghost:#767676;
+    --accent-green:#00ff00; --accent-orange:#f97316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text-primary);font-family:var(--font-mono);
+    font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-left:max(24px,env(safe-area-inset-left,0px));
+    padding-right:max(24px,env(safe-area-inset-right,0px));
+    padding-block:40px 64px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0.04;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  header{margin-bottom:34px}
+  .kicker{font-size:12px;color:var(--text-faint);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:20px;color:var(--text-primary);letter-spacing:.02em;margin:6px 0 8px;font-weight:700}
+  .sub{font-size:13px;color:var(--text-muted);max-width:64ch}
+  .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tagchip{font-size:11px;color:var(--text-dim);border:1px solid var(--wire);padding:3px 8px;letter-spacing:.04em}
+  .tagchip.ok{color:var(--accent-green)}
+
+  .block{border:1px solid var(--wire);margin-top:22px;
+    background-image:linear-gradient(rgba(255,255,255,0.05) 0.5px,transparent 0.5px),linear-gradient(90deg,rgba(255,255,255,0.05) 0.5px,transparent 0.5px);
+    background-size:10px 10px;transition:border-color .3s ease,box-shadow .3s ease}
+  .block:hover{border-color:rgba(255,255,255,0.2);box-shadow:0 0 30px rgba(255,255,255,0.03)}
+  .block-head{display:flex;align-items:baseline;gap:10px;padding:13px 15px 0;font-size:12px;letter-spacing:1px;font-weight:700}
+  .block-head .hx{color:var(--text-ghost)}
+  .block-head .ht{color:var(--text-faint)}
+  .block-note{padding:4px 15px 0;font-size:12px;color:var(--text-dim)}
+  .fig{overflow-x:auto;padding:12px 15px 16px}
+  .fig svg{display:block;min-width:300px;width:100%;height:auto;font-family:var(--font-mono)}
+  svg text{font-family:var(--font-mono)}
+  .n{fill:var(--text-primary);font-weight:700;font-size:14px}
+  .s{fill:var(--text-muted);font-size:11px}
+  .g{fill:var(--text-ghost);font-size:11px}
+  .lbl{fill:var(--text-faint);font-size:9px;letter-spacing:.14em;font-weight:700}
+  .idx{fill:var(--text-ghost);font-size:13px;font-weight:700}
+  .hex{fill:var(--text-primary);font-weight:700;font-size:15px}
+  .okf{fill:var(--accent-green);font-weight:700}
+  rect.node{fill:none;stroke:var(--wire);stroke-width:1}
+  rect.node.hot{stroke:rgba(255,255,255,0.28)}
+  rect.node.ok{stroke:var(--accent-green);stroke-width:1.2}
+  .wire{stroke:rgba(255,255,255,0.18);stroke-width:1;fill:none}
+  .wire.dash{stroke-dasharray:2 3}
+  .okln{stroke:var(--accent-green);stroke-width:1.2;fill:none}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 15px 15px;font-size:11px;color:var(--text-ghost)}
+  .legend b{color:var(--text-muted);font-weight:700}
+  /* mermaid: force mono + transparent so the blueprint shows through */
+  .mermaid{font-family:var(--font-mono)!important;min-width:560px}
+  .mermaid svg{background:transparent!important}
+  .orn{stroke:var(--accent-orange);stroke-width:1.1;fill:none}
+  rect.node.orn{stroke:var(--accent-orange);fill:none}
+  .ornf{fill:var(--accent-orange);font-weight:700}
+  .cmp-wrap{padding:0 15px 16px;overflow-x:auto}
+  .cmp{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+  .cmp th,.cmp td{border:1px solid var(--wire);padding:7px 10px;text-align:left;vertical-align:top}
+  .cmp th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);font-weight:700}
+  .cmp td.dim{color:var(--text-faint);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;width:1%}
+  .cmp td{color:var(--text-muted)}
+  .cmp td.real{color:var(--text-secondary)}
+  .cmp .ok{color:var(--accent-green)}
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--wire);font-size:12px;color:var(--text-ghost)}
+  footer .ok{color:var(--accent-green)}
+  @media(max-width:620px){h1{font-size:17px}.block-note{font-size:11px}}
+]]></style>
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="4.5" refY="4" orient="auto"><path d="M1,1 L5.5,4 L1,7" class="wire"/></marker>
+          <marker id="arok" markerWidth="9" markerHeight="9" refX="4.5" refY="4" orient="auto"><path d="M1,1 L5.5,4 L1,7" class="okln"/></marker>
+        </defs>
+        <text x="8" y="30" class="idx">01</text><text x="8" y="46" class="lbl">OURS</text>
+        <rect class="node hot" x="66" y="8" width="326" height="54"/>
+        <text x="80" y="32" class="n">YOUR MAC · SWIFT TOWER</text>
+        <text x="80" y="50" class="g">builds the 88-octet PDU</text>
+        <line x1="229" y1="62" x2="229" y2="104" class="wire" marker-end="url(#ar)"/>
+        <text x="239" y="88" class="g">TCP 6042</text>
+
+        <text x="8" y="132" class="idx">02</text><text x="8" y="148" class="lbl">LINK</text>
+        <rect class="node" x="66" y="110" width="326" height="50" stroke-dasharray="4 3"/>
+        <text x="80" y="132" class="n" style="font-size:13px">adb forward · the "air"</text>
+        <text x="80" y="150" class="g">host 6042 → guest 6041</text>
+        <line x1="229" y1="160" x2="229" y2="200" class="wire" marker-end="url(#ar)"/>
+        <text x="239" y="184" class="g">guest 6041</text>
+
+        <text x="8" y="230" class="idx">03</text><text x="8" y="246" class="lbl">PORTED</text><text x="8" y="257" class="lbl">CTS</text>
+        <rect class="node hot" x="66" y="208" width="326" height="54"/>
+        <text x="80" y="232" class="n">MOCK MODEM</text>
+        <text x="80" y="250" class="g">MockModem APK · :6041</text>
+        <line x1="229" y1="262" x2="229" y2="304" class="wire" marker-end="url(#ar)"/>
+        <text x="239" y="288" class="g">newBroadcastSms()</text>
+
+        <text x="8" y="332" class="idx">04</text><text x="8" y="348" class="lbl">STOCK</text>
+        <rect class="node" x="66" y="310" width="326" height="54"/>
+        <text x="80" y="334" class="n">ANDROID TELEPHONY</text>
+        <text x="80" y="352" class="g">RIL → CellBroadcastService · decode</text>
+        <line x1="229" y1="364" x2="229" y2="406" class="wire" marker-end="url(#ar)"/>
+        <text x="239" y="390" class="g">SMS_CB_RECEIVED</text>
+
+        <text x="8" y="434" class="idx">05</text><text x="8" y="450" class="lbl">STOCK</text>
+        <rect class="node" x="66" y="412" width="326" height="54"/>
+        <text x="80" y="436" class="n">CELLBROADCASTRECEIVER</text>
+        <text x="80" y="454" class="g">full-screen dialog + native tone</text>
+        <line x1="229" y1="466" x2="229" y2="502" class="okln" marker-end="url(#arok)"/>
+        <rect class="node ok" x="130" y="504" width="198" height="34"/>
+        <text x="229" y="526" text-anchor="middle" class="okf" style="font-size:13px;letter-spacing:.1em">EMERGENCY ALERT</text>
+      </svg>

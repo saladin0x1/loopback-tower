@@ -1,0 +1,17 @@
+# build outputs
+modem/build/
+tower/LoopbackTower
+tower/tower-cli
+*.apk
+*.idsig
+
+# keys never ship
+*.jks
+*.keystore
+*.pk8
+*.pem
+
+# local
+.DS_Store
+__pycache__/
+*.pyc

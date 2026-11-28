@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="Plan view of the headframe with sector azimuths and microwave link directions" style="background:#000">
+<style><![CDATA[
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+:root{
+    color-scheme:dark;
+    --bg:#000; --wire:rgba(255,255,255,0.1);
+    --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --text-primary:#e0e0e0; --text-muted:#999; --text-faint:#666; --text-ghost:#767676;
+    --accent-green:#00ff00; --accent-orange:#f97316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text-primary);font-family:var(--font-mono);font-size:14px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+  body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0.04;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat}
+  .wrap{max-width:900px;margin:0 auto}
+  .kicker{font-size:12px;color:var(--text-faint);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:20px;color:var(--text-primary);letter-spacing:.02em;margin:6px 0 8px;font-weight:700}
+  .sub{font-size:13px;color:var(--text-muted);max-width:68ch}
+  .block{border:1px solid var(--wire);margin-top:22px;
+    background-image:linear-gradient(rgba(255,255,255,0.05) 0.5px,transparent 0.5px),linear-gradient(90deg,rgba(255,255,255,0.05) 0.5px,transparent 0.5px);
+    background-size:10px 10px}
+  .block-head{display:flex;gap:10px;padding:13px 15px 0;font-size:12px;letter-spacing:1px;font-weight:700}
+  .block-head .hx{color:var(--text-ghost)}.block-head .ht{color:var(--text-faint)}
+  .block-note{padding:4px 15px 0;font-size:12px;color:var(--text-dim,#888)}
+  .fig{overflow-x:auto;padding:10px 15px 6px;display:flex;justify-content:center}
+  .fig svg{display:block;width:100%;height:auto;font-family:var(--font-mono)}
+  .fig.tall svg{max-width:500px}
+  .fig.wide svg{min-width:620px;max-width:860px}
+  .fig.plan svg{min-width:460px;max-width:680px}
+  svg text{font-family:var(--font-mono)}
+  .leg{stroke:rgba(255,255,255,0.42);stroke-width:1.4;fill:none}
+  .legi{stroke:rgba(255,255,255,0.2);stroke-width:0.7;fill:none}
+  .brace{stroke:rgba(255,255,255,0.16);stroke-width:0.7;fill:none}
+  .strut{stroke:rgba(255,255,255,0.26);stroke-width:0.9;fill:none}
+  .ant{stroke:rgba(255,255,255,0.52);stroke-width:1;fill:none}
+  .thin{stroke:rgba(255,255,255,0.13);stroke-width:0.7;fill:none}
+  .gus{fill:rgba(255,255,255,0.22);stroke:none}
+  .orn{stroke:var(--accent-orange);stroke-width:1;fill:none}
+  .num{fill:var(--accent-green);font-size:10px;font-weight:700}
+  .cap{fill:var(--text-ghost);font-size:9px;letter-spacing:.08em}
+  .dimln{stroke:rgba(255,255,255,0.32);stroke-width:0.7;fill:none}
+  .ext{stroke:rgba(255,255,255,0.18);stroke-width:0.6;stroke-dasharray:2 2;fill:none}
+  .ctr{stroke:rgba(255,255,255,0.2);stroke-width:0.6;stroke-dasharray:10 3 2 3;fill:none}
+  .dt{fill:var(--text-faint);font-size:9.5px;letter-spacing:.03em}
+  .dtb{fill:var(--text-muted);font-size:10px;font-weight:700;letter-spacing:.06em}
+  .lvl{fill:var(--accent-orange);stroke:none}
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:6px 16px 18px;font-size:12px;color:var(--text-muted)}
+  .legend .k{color:var(--accent-green);font-weight:700;margin-right:7px;display:inline-block;min-width:16px}
+  .notes{padding:2px 16px 16px;font-size:12px;color:var(--text-ghost);display:grid;gap:3px}
+  .notes b{color:var(--text-muted);font-weight:700}
+  @media(max-width:560px){.legend{grid-template-columns:1fr}}
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--wire);font-size:12px;color:var(--text-ghost)}
+]]></style>
+        <defs>
+          <g id="sec">
+            <path d="M320,99 L269,18.9 A95 95 0 0 1 371,18.9 Z" fill="#f97316" fill-opacity="0.05" stroke="#f97316" stroke-opacity="0.35" stroke-width="0.8"/>
+            <line x1="320" y1="115" x2="320" y2="105" class="strut"/>
+            <line x1="306" y1="105" x2="334" y2="105" class="strut"/>
+            <rect x="304" y="98" width="13" height="5" class="ant" fill="rgba(0,0,0,0.85)"/>
+            <rect x="323" y="98" width="13" height="5" class="ant" fill="rgba(0,0,0,0.85)"/>
+            <rect x="308" y="106" width="5" height="4" class="thin"/><rect x="327" y="106" width="5" height="4" class="thin"/>
+          </g>
+          <g id="dsym"><rect x="-8" y="-3" width="16" height="7" class="ext"/><path d="M-8,-3 Q0,-11 8,-3" class="ext"/></g>
+          <marker id="dar3" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto-start-reverse"><path d="M0.5,0.5 L5.5,3 L0.5,5.5" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.9"/></marker>
+          <marker id="nar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="rgba(255,255,255,0.5)"/></marker>
+        </defs>
+
+        <text x="16" y="22" class="dtb">PLAN @ +33.5 m</text>
+        <text x="16" y="36" class="dt">headframe · sectors α β γ</text>
+
+        <!-- sectors (α, β, γ) -->
+        <use href="#sec"/>
+        <use href="#sec" transform="rotate(120 320 210)"/>
+        <use href="#sec" transform="rotate(240 320 210)"/>
+
+        <!-- headframe platform + handrail -->
+        <polygon points="320,115 402.3,257.5 237.7,257.5" class="strut"/>
+        <polygon points="320,124 394.5,253 245.5,253" class="thin"/>
+        <!-- tower top (3 legs) + outriggers -->
+        <polygon points="320,184 342.5,223 297.5,223" class="leg"/>
+        <line x1="320" y1="184" x2="320" y2="115" class="strut"/>
+        <line x1="342.5" y1="223" x2="402.3" y2="257.5" class="strut"/>
+        <line x1="297.5" y1="223" x2="237.7" y2="257.5" class="strut"/>
+        <circle cx="320" cy="184" r="3" class="ant"/><circle cx="342.5" cy="223" r="3" class="ant"/><circle cx="297.5" cy="223" r="3" class="ant"/>
+        <circle cx="320" cy="210" r="4" class="ant"/>
+        <line x1="300" y1="210" x2="340" y2="210" class="ctr"/><line x1="320" y1="190" x2="320" y2="230" class="ctr"/>
+
+        <!-- sector labels -->
+        <text x="320" y="50" class="dtb" text-anchor="middle">α · 000°</text>
+        <text x="465" y="302" class="dtb" text-anchor="middle">β · 120°</text>
+        <text x="175" y="302" class="dtb" text-anchor="middle">γ · 240°</text>
+
+        <!-- microwave links (dishes below headframe) -->
+        <use href="#dsym" transform="translate(363.5 198.4) rotate(75)"/>
+        <use href="#dsym" transform="translate(277.7 194.6) rotate(290)"/>
+        <line x1="363.5" y1="198.4" x2="513.2" y2="158.2" stroke="#f97316" stroke-opacity="0.55" stroke-width="0.8" stroke-dasharray="4 3"/>
+        <line x1="277.7" y1="194.6" x2="132.1" y2="141.6" stroke="#f97316" stroke-opacity="0.55" stroke-width="0.8" stroke-dasharray="4 3"/>
+        <text x="518" y="156" class="dt">6A → 075°</text>
+        <text x="128" y="138" class="dt" text-anchor="end">6B → 290°</text>
+
+        <!-- headframe face dimension -->
+        <line x1="237.7" y1="262" x2="237.7" y2="300" class="ext"/><line x1="402.3" y1="262" x2="402.3" y2="300" class="ext"/>
+        <line x1="237.7" y1="296" x2="402.3" y2="296" class="dimln" marker-start="url(#dar3)" marker-end="url(#dar3)"/>
+        <text x="320" y="312" class="dt" text-anchor="middle">headframe face ≈ 3.0 m</text>
+
+        <!-- north arrow -->
+        <line x1="600" y1="72" x2="600" y2="34" class="strut" marker-end="url(#nar)"/>
+        <text x="600" y="24" class="dtb" text-anchor="middle">N</text>
+
+        <text x="16" y="410" class="cap">NTS · BEAMWIDTH ~65° (TYPICAL) · DASHED = BELOW HEADFRAME · 6C NOT SHOWN</text>
+      </svg>

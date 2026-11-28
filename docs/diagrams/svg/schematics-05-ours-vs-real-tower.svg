@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="Real cell-broadcast network versus the emulated lab" style="background:#000">
+<style><![CDATA[
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+/* Committed single-theme dark — mirrors saladin.su tokens. Monochrome hairline
+     schematics on a blueprint grid; green/orange reserved for state. */
+  :root{
+    color-scheme:dark;
+    --bg:#000; --wire:rgba(255,255,255,0.1);
+    --font-mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --text-primary:#e0e0e0; --text-secondary:#d0d0d0; --text-muted:#999;
+    --text-dim:#888; --text-faint:#666; --text-ghost:#767676;
+    --accent-green:#00ff00; --accent-orange:#f97316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text-primary);font-family:var(--font-mono);
+    font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    padding-left:max(24px,env(safe-area-inset-left,0px));
+    padding-right:max(24px,env(safe-area-inset-right,0px));
+    padding-block:40px 64px;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0.04;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  header{margin-bottom:34px}
+  .kicker{font-size:12px;color:var(--text-faint);letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+  h1{font-size:20px;color:var(--text-primary);letter-spacing:.02em;margin:6px 0 8px;font-weight:700}
+  .sub{font-size:13px;color:var(--text-muted);max-width:64ch}
+  .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+  .tagchip{font-size:11px;color:var(--text-dim);border:1px solid var(--wire);padding:3px 8px;letter-spacing:.04em}
+  .tagchip.ok{color:var(--accent-green)}
+
+  .block{border:1px solid var(--wire);margin-top:22px;
+    background-image:linear-gradient(rgba(255,255,255,0.05) 0.5px,transparent 0.5px),linear-gradient(90deg,rgba(255,255,255,0.05) 0.5px,transparent 0.5px);
+    background-size:10px 10px;transition:border-color .3s ease,box-shadow .3s ease}
+  .block:hover{border-color:rgba(255,255,255,0.2);box-shadow:0 0 30px rgba(255,255,255,0.03)}
+  .block-head{display:flex;align-items:baseline;gap:10px;padding:13px 15px 0;font-size:12px;letter-spacing:1px;font-weight:700}
+  .block-head .hx{color:var(--text-ghost)}
+  .block-head .ht{color:var(--text-faint)}
+  .block-note{padding:4px 15px 0;font-size:12px;color:var(--text-dim)}
+  .fig{overflow-x:auto;padding:12px 15px 16px}
+  .fig svg{display:block;min-width:300px;width:100%;height:auto;font-family:var(--font-mono)}
+  svg text{font-family:var(--font-mono)}
+  .n{fill:var(--text-primary);font-weight:700;font-size:14px}
+  .s{fill:var(--text-muted);font-size:11px}
+  .g{fill:var(--text-ghost);font-size:11px}
+  .lbl{fill:var(--text-faint);font-size:9px;letter-spacing:.14em;font-weight:700}
+  .idx{fill:var(--text-ghost);font-size:13px;font-weight:700}
+  .hex{fill:var(--text-primary);font-weight:700;font-size:15px}
+  .okf{fill:var(--accent-green);font-weight:700}
+  rect.node{fill:none;stroke:var(--wire);stroke-width:1}
+  rect.node.hot{stroke:rgba(255,255,255,0.28)}
+  rect.node.ok{stroke:var(--accent-green);stroke-width:1.2}
+  .wire{stroke:rgba(255,255,255,0.18);stroke-width:1;fill:none}
+  .wire.dash{stroke-dasharray:2 3}
+  .okln{stroke:var(--accent-green);stroke-width:1.2;fill:none}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 15px 15px;font-size:11px;color:var(--text-ghost)}
+  .legend b{color:var(--text-muted);font-weight:700}
+  /* mermaid: force mono + transparent so the blueprint shows through */
+  .mermaid{font-family:var(--font-mono)!important;min-width:560px}
+  .mermaid svg{background:transparent!important}
+  .orn{stroke:var(--accent-orange);stroke-width:1.1;fill:none}
+  rect.node.orn{stroke:var(--accent-orange);fill:none}
+  .ornf{fill:var(--accent-orange);font-weight:700}
+  .cmp-wrap{padding:0 15px 16px;overflow-x:auto}
+  .cmp{width:100%;border-collapse:collapse;font-size:12px;min-width:520px}
+  .cmp th,.cmp td{border:1px solid var(--wire);padding:7px 10px;text-align:left;vertical-align:top}
+  .cmp th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);font-weight:700}
+  .cmp td.dim{color:var(--text-faint);font-size:10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;width:1%}
+  .cmp td{color:var(--text-muted)}
+  .cmp td.real{color:var(--text-secondary)}
+  .cmp .ok{color:var(--accent-green)}
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--wire);font-size:12px;color:var(--text-ghost)}
+  footer .ok{color:var(--accent-green)}
+  @media(max-width:620px){h1{font-size:17px}.block-note{font-size:11px}}
+]]></style>
+        <defs>
+          <marker id="ar5" markerWidth="9" markerHeight="9" refX="4.5" refY="4" orient="auto"><path d="M1,1 L5.5,4 L1,7" class="wire"/></marker>
+          <marker id="aro5" markerWidth="9" markerHeight="9" refX="4.5" refY="4" orient="auto"><path d="M1,1 L5.5,4 L1,7" class="orn"/></marker>
+          <marker id="arS5" markerWidth="9" markerHeight="9" refX="4.5" refY="4" orient="auto"><path d="M5.5,1 L1,4 L5.5,7" class="orn"/></marker>
+        </defs>
+
+        <!-- headers -->
+        <text x="216" y="18" text-anchor="middle" class="n" style="font-size:13px;letter-spacing:.08em">REAL NETWORK</text>
+        <text x="584" y="18" text-anchor="middle" class="n" style="font-size:13px;letter-spacing:.08em">OURS · LAB</text>
+        <line x1="66" y1="23" x2="366" y2="23" stroke="var(--wire)"/>
+        <line x1="434" y1="23" x2="734" y2="23" stroke="var(--wire)"/>
+
+        <!-- REAL column -->
+        <rect class="node" x="66" y="28" width="300" height="42"/>
+        <text x="80" y="47" class="n" style="font-size:12px">ALERT AUTHORITY</text><text x="80" y="62" class="g">government · CAP message</text>
+        <line x1="216" y1="70" x2="216" y2="82" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node" x="66" y="82" width="300" height="42"/>
+        <text x="80" y="101" class="n" style="font-size:12px">CELL BROADCAST CENTRE</text><text x="80" y="116" class="g">CBC / CBE</text>
+        <line x1="216" y1="124" x2="216" y2="136" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node" x="66" y="136" width="300" height="42"/>
+        <text x="80" y="155" class="n" style="font-size:12px">CORE + BASE STATION</text><text x="80" y="170" class="g">EPC / 5GC · gNodeB (tower)</text>
+        <line x1="216" y1="178" x2="216" y2="190" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node orn" x="66" y="190" width="300" height="42"/>
+        <text x="80" y="209" class="ornf" style="font-size:12px">)))  OVER THE AIR  (((</text><text x="80" y="224" class="g">SMS-CB on SIB · licensed RF</text>
+        <line x1="216" y1="232" x2="216" y2="244" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node" x="66" y="244" width="300" height="42"/>
+        <text x="80" y="263" class="n" style="font-size:12px">PHONE BASEBAND</text><text x="80" y="278" class="g">receives RF · decodes the page</text>
+
+        <!-- OURS column -->
+        <rect class="node" x="434" y="28" width="300" height="42"/>
+        <text x="448" y="47" class="n" style="font-size:12px">OPERATOR</text><text x="448" y="62" class="g">you, in the Tower app</text>
+        <line x1="584" y1="70" x2="584" y2="82" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node hot" x="434" y="82" width="300" height="42"/>
+        <text x="448" y="101" class="n" style="font-size:12px">SWIFT TOWER</text><text x="448" y="116" class="g">builds the SMS-CB PDU</text>
+        <line x1="584" y1="124" x2="584" y2="136" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node" x="434" y="136" width="300" height="42" stroke-dasharray="4 3"/>
+        <text x="584" y="161" text-anchor="middle" class="g">— no CBC · no core · no tower —</text>
+        <line x1="584" y1="178" x2="584" y2="190" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node orn" x="434" y="190" width="300" height="42"/>
+        <text x="448" y="209" class="ornf" style="font-size:12px">adb forward · LOOPBACK</text><text x="448" y="224" class="g">127.0.0.1 — the "air"</text>
+        <line x1="584" y1="232" x2="584" y2="244" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node hot" x="434" y="244" width="300" height="42"/>
+        <text x="448" y="263" class="n" style="font-size:12px">MOCK MODEM</text><text x="448" y="278" class="g">tower + air + baseband, in one</text>
+
+        <!-- air substitution link -->
+        <line x1="368" y1="211" x2="432" y2="211" class="orn" stroke-dasharray="3 3" marker-start="url(#arS5)" marker-end="url(#aro5)"/>
+        <text x="400" y="203" text-anchor="middle" class="ornf" style="font-size:8px;letter-spacing:.1em">AIR→SOCKET</text>
+
+        <!-- converge to boundary -->
+        <line x1="216" y1="286" x2="216" y2="306" class="wire"/>
+        <line x1="584" y1="286" x2="584" y2="306" class="wire"/>
+        <line x1="150" y1="306" x2="650" y2="306" stroke="rgba(255,255,255,0.3)"/>
+        <text x="400" y="322" text-anchor="middle" class="s" style="font-size:11px">newBroadcastSms()  ·  radio-HAL handoff — real baseband and the mock emit the identical call</text>
+        <polyline points="400,306 400,330 126,330 126,344" class="wire" marker-end="url(#ar5)"/>
+
+        <!-- shared identical stack -->
+        <text x="66" y="340" class="lbl">IDENTICAL FROM HERE · STOCK ANDROID, UNTOUCHED</text>
+        <rect class="node" x="66" y="346" width="120" height="38"/>
+        <text x="126" y="369" text-anchor="middle" class="s" style="font-size:12px">RIL</text>
+        <line x1="186" y1="365" x2="206" y2="365" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node" x="206" y="346" width="200" height="38"/>
+        <text x="306" y="364" text-anchor="middle" class="s" style="font-size:11px">CB SERVICE</text><text x="306" y="377" text-anchor="middle" class="g" style="font-size:9px">decode · de-dupe</text>
+        <line x1="406" y1="365" x2="426" y2="365" class="wire" marker-end="url(#ar5)"/>
+        <rect class="node" x="426" y="346" width="160" height="38"/>
+        <text x="506" y="364" text-anchor="middle" class="s" style="font-size:11px">CB RECEIVER</text><text x="506" y="377" text-anchor="middle" class="g" style="font-size:9px">dialog + tone</text>
+        <line x1="586" y1="365" x2="606" y2="365" class="okln" marker-end="url(#ar5)"/>
+        <rect class="node ok" x="606" y="346" width="180" height="38"/>
+        <text x="696" y="369" text-anchor="middle" class="okf" style="font-size:12px;letter-spacing:.08em">EMERGENCY ALERT</text>
+      </svg>

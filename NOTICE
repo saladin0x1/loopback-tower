@@ -1,0 +1,17 @@
+Loopback Tower
+Copyright 2026 saladin0x1
+
+This product includes software derived from the Android Open Source Project:
+
+  - The CTS MockModem (platform/cts, tests/tests/telephony/current/mockmodem),
+    ported into a standalone app under modem/app.
+  - The radio HAL AIDL interfaces (platform/hardware/interfaces,
+    radio/aidl/aidl_api), under modem/aidl.
+  - Signature-only compile shims for hidden framework classes, under modem/shim.
+
+Copyright (C) The Android Open Source Project.
+Licensed under the Apache License, Version 2.0.
+
+Modifications to the CTS MockModem: the three port edits described in
+docs/HOW-IT-WORKS.md (service context, test-only dependencies, tower entry
+points), plus the Maroc Teleflop SIM and network profiles.

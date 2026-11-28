@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MockNetwork carrierid="4">
+    <MockCellProperty>
+        <EHPLMNLIST>604990</EHPLMNLIST>
+        <AllowRoamingList>310260</AllowRoamingList>
+    </MockCellProperty>
+
+    <MockNetworkProfile id="0" rat="LTE" connection="primary">
+        <MockCellIdentity>
+            <MCC>604</MCC>
+            <MNC>990</MNC>
+            <CI>421</CI>
+            <PCI>555</PCI>
+            <TAC>8514</TAC>
+            <EARFCN>1300</EARFCN>
+            <BANDWIDTH>10000</BANDWIDTH>
+            <OperatorInfo>
+                <AlphaLong>Maroc Teleflop</AlphaLong>
+                <AlphaShort>Teleflop</AlphaShort>
+                <OperatorNumeric>604990</OperatorNumeric>
+            </OperatorInfo>
+        </MockCellIdentity>
+
+        <MockCellSignalStrength>
+            <SignalStrength>20</SignalStrength>
+            <RSRP>71</RSRP>
+            <RSRQ>6</RSRQ>
+            <RSSNR>100</RSSNR>
+            <CQI>13</CQI>
+            <TimingAdvance>0</TimingAdvance>
+            <CqiTableIndex>1</CqiTableIndex>
+        </MockCellSignalStrength>
+    </MockNetworkProfile>
+
+    <MockNetworkProfile id="1" rat="WCDMA">
+        <MockCellIdentity>
+            <MCC>604</MCC>
+            <MNC>990</MNC>
+            <LAC>9222</LAC>
+            <CID>14549</CID>
+            <PSC>413</PSC>
+            <UARFCN>10613</UARFCN>
+            <OperatorInfo>
+                <AlphaLong>Maroc Teleflop</AlphaLong>
+                <AlphaShort>Teleflop</AlphaShort>
+                <OperatorNumeric>604990</OperatorNumeric>
+            </OperatorInfo>
+        </MockCellIdentity>
+
+        <MockCellSignalStrength>
+            <SignalStrength>20</SignalStrength>
+            <BitErrorRate>3</BitErrorRate>
+            <RSCP>45</RSCP>
+            <ECNO>25</ECNO>
+        </MockCellSignalStrength>
+    </MockNetworkProfile>
+</MockNetwork>
