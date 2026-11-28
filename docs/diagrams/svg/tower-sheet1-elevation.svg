@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 760" role="img" aria-label="Dimensioned schematic elevation of a Moroccan steel lattice cell tower" style="background:#000">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 960" role="img" aria-label="Dimensioned schematic elevation of a Moroccan steel lattice cell tower, with a numbered key" style="background:#000">
 <style><![CDATA[
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
 :root{
@@ -27,7 +27,7 @@
   .block-note{padding:4px 15px 0;font-size:12px;color:var(--text-dim,#888)}
   .fig{overflow-x:auto;padding:10px 15px 6px;display:flex;justify-content:center}
   .fig svg{display:block;width:100%;height:auto;font-family:var(--font-mono)}
-  .fig.tall svg{max-width:500px}
+  .fig.tall svg{max-width:560px}
   .fig.wide svg{min-width:620px;max-width:860px}
   .fig.plan svg{min-width:460px;max-width:680px}
   svg text{font-family:var(--font-mono)}
@@ -280,4 +280,33 @@
 
         <text x="482" y="672" class="dt">3.0 × 2.5 m</text>
         <text x="120" y="754" class="cap">SCHEMATIC · NOT TO SCALE · NOMINAL DIMENSIONS</text>
+
+        <!-- key: inside the SVG so the exported figure carries it -->
+        <line x1="40" y1="776" x2="620" y2="776" class="thin"/>
+        <text x="40" y="798" class="dtb">KEY</text>
+        <g style="font-size:10px">
+          <g class="num">
+            <text x="40" y="822">1</text><text x="40" y="839">2</text><text x="40" y="856">3</text><text x="40" y="873">4</text>
+            <text x="40" y="890">5</text><text x="40" y="907">6A</text><text x="40" y="924">6B</text><text x="40" y="941">6C</text>
+            <text x="345" y="822">7</text><text x="345" y="839">8</text><text x="345" y="856">9</text><text x="345" y="873">10</text>
+            <text x="345" y="890">11</text><text x="345" y="907">12</text><text x="345" y="924">13</text>
+          </g>
+          <g fill="var(--text-muted)" style="font-size:10px">
+            <text x="66" y="822">Lightning rod + aviation obstruction light</text>
+            <text x="66" y="839">Sector panel antennas, 3 sectors, paired</text>
+            <text x="66" y="856">RRUs + jumper cables to the panels</text>
+            <text x="66" y="873">Omni / GPS whip antennas</text>
+            <text x="66" y="890">Triangular headframe + handrail</text>
+            <text x="66" y="907">Microwave dish, Ø2.4 m drum</text>
+            <text x="66" y="924">Microwave dish, Ø1.8 m open</text>
+            <text x="66" y="941">Microwave dish, Ø1.2 m drum</text>
+            <text x="371" y="822">Steel lattice, X-bracing, gussets, splices</text>
+            <text x="371" y="839">Feeder cable bundle (coax)</text>
+            <text x="371" y="856">Climb ladder, hoop cage, anti-climb gate</text>
+            <text x="371" y="873">Concrete footings</text>
+            <text x="371" y="890">BTS / equipment shelter</text>
+            <text x="371" y="907">Tower earthing: ground rods + ring</text>
+            <text x="371" y="924">Anti-climb warning plate</text>
+          </g>
+        </g>
       </svg>

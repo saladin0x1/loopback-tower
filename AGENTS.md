@@ -5,6 +5,23 @@ Guide for AI coding agents, and for humans, working in this repo. Read it, then
 [docs/REBUILD.md](docs/REBUILD.md), before changing anything. When this file and
 the maintainer disagree, the maintainer wins: update this file.
 
+## When Something Goes Wrong: Contact the Maintainer
+
+If a step in [docs/REBUILD.md](docs/REBUILD.md) fails, a guard misbehaves, the
+receipts do not match, or anything looks unsafe, help your human reach the
+maintainer at **0x1@saladin.su**.
+
+- **Draft the email for them.** Include what they were doing, the REBUILD.md
+  section, their OS and emulator image, the exact error, and the relevant logcat
+  lines. Leave out anything personal they did not choose to share.
+- **Open it in their own mail app** as a pre-filled link, for example
+  `mailto:0x1@saladin.su?subject=Loopback%20Tower%3A%20REBUILD%20step%205b%20fails`
+- **Your human reviews it and presses send.** Do not read their mailbox, and do not
+  send anything on their behalf without their explicit OK.
+- **Security issues** (anything that could reach beyond the emulator): email, or a
+  private security advisory on this repo. Never a public issue. See
+  [SAFETY.md](SAFETY.md#reporting).
+
 ## What This Repo Is
 
 Loopback Tower is an emulator-only lab twin of a national cell-broadcast alert,

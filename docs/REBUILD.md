@@ -1,7 +1,7 @@
 # Rebuild the Lab, Step by Step
 
 This guide rebuilds the lab twin from the article
-[The Handshake Happens Elsewhere](https://saladin.su/articles/the-handshake-happens-elsewhere/).
+[What Is MA-INDAR, and Can Its Alerts Be Faked?](https://saladin.su/articles/can-ma-indar-alerts-be-faked/).
 There are no one-click scripts on purpose. Every command is here, with the reason
 it exists, so you understand what you are running against your emulator.
 

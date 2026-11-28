@@ -5,7 +5,7 @@
 A safe, emulator-only rebuild of what your phone does when a national
 cell-broadcast alert arrives. Morocco's MA-INDAR system is the case study. This is
 the lab twin from the article
-**[The Handshake Happens Elsewhere](https://saladin.su/articles/the-handshake-happens-elsewhere/)**.
+**[What Is MA-INDAR, and Can Its Alerts Be Faked?](https://saladin.su/articles/can-ma-indar-alerts-be-faked/)**.
 
 The real system's name appears here only as context. This is independent work,
 not affiliated with or endorsed by any government or operator, and it never
@@ -44,7 +44,8 @@ Read [SAFETY.md](SAFETY.md). In short:
 - **Emulators only.** The Tower refuses to arm anything but an emulator running a
   debuggable build. Android itself only honours the mock-modem hook on such builds.
 - **Every alert says TEST.** Both towers refuse to send a body that does not start
-  with `TEST`.
+  with `TEST`. It is not security, just one small obstacle so the lab is not a
+  one-click generator of fake alert screenshots.
 - **No keys ship.** You sign the modem with a throwaway key you make yourself.
 
 ## Rebuild It
